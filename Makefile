@@ -1,6 +1,16 @@
-PYTHON = uv run python
+# **************************************************************************** #
+#                                                                              #
+#                                                         :::      ::::::::    #
+#    Makefile                                           :+:      :+:    :+:    #
+#                                                     +:+ +:+         +:+      #
+#    By: hery-rak <hery-rak@student.42antananari    +#+  +:+       +#+         #
+#                                                 +#+#+#+#+#+   +#+            #
+#    Created: 2026/10/04 11:51:02 by hery-rak          #+#    #+#              #
+#    Updated: 2026/10/04 11:51:03 by hery-rak         ###   ########.fr        #
+#                                                                              #
+# **************************************************************************** #
 
-.PHONY: run debug clean lint
+PYTHON = uv run python
 
 run:
 	$(PYTHON) -m src
@@ -14,3 +24,5 @@ clean:
 lint:
 	uv run flake8 src
 	uv run mypy src
+
+.PHONY: run debug clean lint

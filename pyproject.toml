@@ -4,11 +4,12 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 authors = [
-    { name = "hery-rak", email = "rher387@gmail.com" }
+    { name = "hery-rak"}
 ]
 requires-python = ">=3.13"
 dependencies = [
-    #"llm-sdk>=1.0.1",
+    "llm-sdk>=1.0.1",
+    "pydantic>=2.13.5",
 ]
 
 [tool.uv.sources]
