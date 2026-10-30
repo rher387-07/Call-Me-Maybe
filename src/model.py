@@ -10,16 +10,3 @@
 #   Updated: 2026/10/04 11:09:59 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
-
-from pydantic import BaseModel, Field
-
-
-class Parameter(BaseModel):
-    type: str
-
-
-class Function(BaseModel):
-    name: str
-    description: str
-    parameters: dict[str, Parameter] = Field(default_factory=dict)
-
