@@ -10,8 +10,16 @@
 #                                                                              #
 # **************************************************************************** #
 
+DIR = $(HOME)/goinfre/call
+export UV_CACHE_DIR=$(DIR)/uv_cache
+export UV_PROJECT_ENVIRONMENT=$(DIR)/venv
+export HF_HOME=$(DIR)/llm
+
 PYTHON = uv run python
 
+
+install:
+	uv sync
 run:
 	$(PYTHON) -m src
 
