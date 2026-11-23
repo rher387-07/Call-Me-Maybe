@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/17 21:37:04 by hery-rak            #+#    #+#            #
-#   Updated: 2026/11/18 00:45:45 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/11/18 21:35:34 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -27,5 +27,30 @@ def build_selection_prompt(
 
     prompt += f"\nUser request: {user_query}\n"
     prompt += "\nSelected function:"
+
+    return prompt
+
+
+def build_parameters_prompt(
+    parameters: list[dict[str, str]],
+    user_query: str,
+) -> str:
+    prompt = (
+        "You are a JSON parameter generation assistant.\n"
+        "Extract the values required by the parameters "
+        "from the user's request.\n\n"
+        "Parameters:\n"
+    )
+
+    for parameter in parameters:
+        prompt += (
+            f"- {parameter['name']}: "
+            f"{parameter['type']}\n"
+        )
+
+    prompt += (
+        f"\nUser request: {user_query}\n"
+        "\nGenerated parameters:"
+    )
 
     return prompt
