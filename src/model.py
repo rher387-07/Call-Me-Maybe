@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/10/06 21:49:58 by hery-rak            #+#    #+#            #
-#   Updated: 2026/11/17 22:52:00 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/11/23 19:56:13 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -75,16 +75,19 @@ class FunctionRegistry(StrictBaseModel):
 
         raise ValueError(f"Function '{name}' not found")
     
+    
     def get_function_name(self) -> list[str]:
         return [
             func["name"] for func in self.get_functions_dict()
         ]
+
 
     def get_functions_dict(self) -> list[dict[str, Any]]:
         return [
             function.model_dump()
             for function in self.functions
         ]
+
 
     def get_functions_selection(self) -> list[dict[str, str]]:
         return [
@@ -93,4 +96,18 @@ class FunctionRegistry(StrictBaseModel):
                 "description": function.description,
             }
             for function in self.functions
+        ]
+            
+    def get_parameters_for_generation(
+        self,
+        function_name: str,
+    ) -> list[dict[str, str]]:
+        function = self.get_function(function_name)
+
+        return [
+            {
+                "name": name,
+                "type": parameter.type.value,
+            }
+            for name, parameter in function.parameters.items()
         ]
