@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/17 23:19:53 by hery-rak            #+#    #+#            #
-#   Updated: 2026/11/17 23:30:39 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/11/24 21:10:01 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -25,10 +25,10 @@ def mask_logits(
     return masked_logits
 
 
-logits = np.array([1.2, 3.5, 0.8, 4.1, 2.7])
+# logits = np.array([1.2, 3.5, 0.8, 4.1, 2.7])
 
-allowed_tokens = [0, 2, 4]
+# allowed_tokens = [0, 2, 4]
 
-masked_logits = mask_logits(logits, allowed_tokens)
+# masked_logits = mask_logits(logits, allowed_tokens)
 
-print(masked_logits)
+# print(masked_logits)
