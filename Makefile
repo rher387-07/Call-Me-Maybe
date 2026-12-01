@@ -6,10 +6,13 @@
 #    By: hery-rak <hery-rak@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/11/18 00:47:06 by hery-rak          #+#    #+#              #
-#    Updated: 2026/11/18 00:47:08 by hery-rak         ###   ########.fr        #
+#    Updated: 2026/11/30 16:36:42 by hery-rak         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
-
+DIR = $(HOME)/goinfre/call
+export UV_CACHE_DIR=$(DIR)/uv_cache
+export UV_PROJECT_ENVIRONMENT=$(DIR)/venv
+export HF_HOME=$(DIR)/llm
 PYTHON = uv run python
 
 install:
