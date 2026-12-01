@@ -1,0 +1,87 @@
+[
+    {
+        "prompt": "What is the sum of 2 and 3?",
+        "name": "fn_add",
+        "parameters": {
+            "a": 2,
+            "b": null
+        }
+    },
+    {
+        "prompt": "What is the sum of 2 and 3?",
+        "name": "fn_add",
+        "parameters": {
+            "a": 2,
+            "b": null
+        }
+    },
+    {
+        "prompt": "Greet shrek",
+        "name": "fn_hello",
+        "parameters": {
+            "name": "shrek"
+        }
+    },
+    {
+        "prompt": "Greet john",
+        "name": "fn_hello",
+        "parameters": {
+            "name": "john"
+        }
+    },
+    {
+        "prompt": "Reverse the string 'hello'",
+        "name": "fn_reverse",
+        "parameters": {
+            "s": "hello"
+        }
+    },
+    {
+        "prompt": "Reverse the string 'world'",
+        "name": "fn_reverse",
+        "parameters": {
+            "s": "world"
+        }
+    },
+    {
+        "prompt": "What is the square root of 16?",
+        "name": "fn_sqrt",
+        "parameters": {
+            "a": 16
+        }
+    },
+    {
+        "prompt": "Calculate the square root of 144",
+        "name": "fn_sqrt",
+        "parameters": {
+            "a": 144
+        }
+    },
+    {
+        "prompt": "Replace all numbers in \"Hello 34 I'm 233 years old\" with NUMBERS",
+        "name": "fn_regex",
+        "parameters": {
+            "source_string": "Hello 34 I'm 233 years old",
+            "regex": "(\b[0-9]+)\b",
+            "replacement": "NUMBERS"
+        }
+    },
+    {
+        "prompt": "Replace all vowels in 'Programming is fun' with asterisks",
+        "name": "fn_regex",
+        "parameters": {
+            "source_string": "Programming is fun",
+            "regex": "([aeiouAEIOU])",
+            "replacement": "*"
+        }
+    },
+    {
+        "prompt": "Substitute the word 'cat' with 'dog' in 'The cat sat on the mat with another cat'",
+        "name": "fn_regex",
+        "parameters": {
+            "source_string": "cat",
+            "regex": "cat",
+            "replacement": "dog"
+        }
+    }
+]

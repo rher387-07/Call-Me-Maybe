@@ -6,11 +6,10 @@
 #                                                      +:+ +:+         +:+    #
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
-#   Created: 2026/10/06 21:49:58 by hery-rak            #+#    #+#            #
-#   Updated: 2026/11/23 19:56:13 by hery-rak           ###   ########.fr      #
+#   Created: 2026/10/04 10:04:28 by hery-rak            #+#    #+#            #
+#   Updated: 2026/12/01 19:14:12 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
-
 
 from enum import Enum
 from typing import Any
@@ -22,8 +21,6 @@ class JSONType(str, Enum):
     NUMBER = "number"
     INTEGER = "integer"
     BOOLEAN = "boolean"
-    OBJECT = "object"
-    ARRAY = "array"
     NULL = "null"
 
 
@@ -111,3 +108,14 @@ class FunctionRegistry(StrictBaseModel):
             }
             for name, parameter in function.parameters.items()
         ]
+
+
+class Prompt(StrictBaseModel):
+    prompt: str = Field(min_length=1)
+
+
+class PromptRegistry(StrictBaseModel):
+    prompt: list[Prompt] = Field(min_length=1)
+
+    def get_prompts(self) -> list[str]:
+        return [test.prompt for test in self.prompt]

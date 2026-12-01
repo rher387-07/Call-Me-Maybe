@@ -1,9 +1,6 @@
-Parser : recuperer les noms, descriptions et parametres des fonctions.
+number: float
+integer: int
+string: str
+null: null
 
-Encoder : convertir chaque nom de fonction en sequence de token IDs.
-
-Trie : construire l'arbre des sequences de tokens.
-
-Logits Processor : masquer les tokens qui ne peuvent pas mener a un nom de fonction valide.
-
-Function Generator : generer le nom token par token avec le LLM.1
+errer_validation: False

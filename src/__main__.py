@@ -6,308 +6,122 @@
 #                                                      +:+ +:+         +:+    #
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
-#   Created: 2026/11/18 00:17:46 by hery-rak            #+#    #+#            #
-#   Updated: 2026/11/24 19:55:03 by hery-rak           ###   ########.fr      #
+#   Created: 2026/10/04 10:02:14 by hery-rak            #+#    #+#            #
+#   Updated: 2026/12/01 20:59:15 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
-# from llm_sdk import Small_LLM_Model
-# from .trie import build_function_trie
-# from .prompt import build_selection_prompt
-# from .generate_name import generate_function_name
-# # # from encode_func import encode_function_name
-# # # from en
-# from .parsing import parse_function_definitions, encode_function_name
-# # def main() -> None:
-# #     llm = Small_LLM_Model()
-
-
-# #     registry = parse_function_definitions(
-# #         "data/input/functions_definition.json"
-# #     )
-
-# #     function_names = registry.get_function_name()
-# #     sequences = encode_function_name(llm, function_names)
-
-# #     trie = build_function_trie(sequences)
-# #     queries = [
-# #     "What is the sum of 2 and 3?",
-# #     "Say hello to Alice.",
-# #     "Reverse the string hello.",
-# #     "Calculate the square root of 25.",
-# #     "Replace all digits in this string with X.",
-# # ]
-# #     for pr in queries:
-# #         print(f"Prompt: {pr}")
-# #         prompt = build_selection_prompt(registry.get_functions_selection(), pr)
-# #         prompt_encode = llm.encode(prompt)
-# #         ids = prompt_encode[0].tolist()
-# #         selected_function = generate_function_name(model=llm, trie=trie, ids=ids)
-# #         print("Selected function:", selected_function)
-
-# # if __name__ == "__main__":
-# #     main()
-
-# import numpy as np
-
-# # from .model import parse_function_definitions
-# from .prompt import build_parameters_prompt
-
-
-# def generate_text(
-#     model,
-#     prompt: str,
-#     max_tokens: int = 100,
-#     terminator_id: int = 3,
-# ) -> str:
-#     input_ids = model.encode(prompt)[0].tolist()
-#     generated_ids = []
-
-#     for _ in range(max_tokens):
-#         logits = model.get_logits_from_input_ids(input_ids)
-
-#         next_token = int(np.argmax(logits))
-
-#         generated_ids.append(next_token)
-#         input_ids.append(next_token)
-
-#         if next_token == terminator_id:
-#             break
-
-#     return model.decode(generated_ids)
-
-
-# def main():
-#     llm = Small_LLM_Model()
-#     # 1. Charger les fonctions
-#     registry = parse_function_definitions(
-#         "data/input/functions_definition copy.json"
-#     )
-
-#     # 2. Choisir une fonction déjà sélectionnée
-#     function_name = "fn_add_numbers"
-
-#     # 3. Requête utilisateur
-#     user_query = "Calculate the sum of 15 and 27."
-
-#     # 4. Extraire les paramètres
-#     parameters = registry.get_parameters_for_generation(
-#         function_name
-#     )
-
-#     print("Parameters:")
-#     print(parameters)
-
-#     # 5. Construire le prompt
-#     prompt = build_parameters_prompt(
-#         parameters,
-#         user_query,
-#     )
-
-#     print("\nGenerated prompt:")
-#     print(prompt)
-
-#     # 6. Génération avec le modèle
-#     response = generate_text(
-#         llm,
-#         prompt,
-#     )
-
-#     print("\nModel response:")
-#     print(response)
-
-
-# if __name__ == "__main__":
-#     main()
-
-# import numpy as np
-
-# from llm_sdk import Small_LLM_Model
-
-# from .parsing import parse_function_definitions
-# from .prompt import build_parameters_prompt
-
-
-# def generate_text(
-#     model,
-#     prompt: str,
-#     max_tokens: int = 100,
-#     terminator_id: int = 3,
-# ) -> str:
-#     input_ids = model.encode(prompt)[0].tolist()
-#     generated_ids = []
-
-#     for _ in range(max_tokens):
-#         logits = model.get_logits_from_input_ids(input_ids)
-
-#         next_token = int(np.argmax(logits))
-
-#         generated_ids.append(next_token)
-#         input_ids.append(next_token)
-
-#         if next_token == terminator_id:
-#             break
-
-#     return model.decode(generated_ids)
-
-
-# def main() -> None:
-#     # 1. Initialize the model
-#     llm = Small_LLM_Model()
-
-#     # 2. Load function definitions
-#     registry = parse_function_definitions(
-#         "data/input/functions_definition copy.json"
-#     )
-
-#     # 3. Display registered functions
-#     function_names = registry.get_function_name()
-
-#     print("Registered functions:")
-#     for name in function_names:
-#         print(f"- {name}")
-
-#     # 4. Select an already identified function
-#     function_name = "fn_add_number"
-
-#     print(f"\nRequested function: {function_name}")
-
-#     # 5. Verify that the function exists
-#     if function_name not in function_names:
-#         raise ValueError(
-#             f"Function '{function_name}' is not registered. "
-#             f"Available functions: {function_names}"
-#         )
-
-#     # 6. User request
-#     user_query = "Calculate the sum of 15 and 27."
-
-#     # 7. Extract function parameters
-#     parameters = registry.get_parameters_for_generation(
-#         function_name
-#     )
-
-#     print("\nParameters:")
-#     print(parameters)
-
-#     # 8. Build generation prompt
-#     prompt = build_parameters_prompt(
-#         parameters,
-#         user_query,
-#     )
-
-#     print("\nGenerated prompt:")
-#     print(prompt)
-
-#     # 9. Generate response
-#     response = generate_text(
-#         llm,
-#         prompt,
-#     )
-
-#     print("\nModel response:")
-#     print(response)
-
-
-# if __name__ == "__main__":
-#     main()
-# from llm_sdk import Small_LLM_Model
-
-# llm = Small_LLM_Model()
-
-# for attr in dir(llm):
-#     if any(word in attr.lower() for word in ("eos", "token", "vocab", "stop")):
-#         print(attr)
-
-# print("\nVocabulary path:")
-# print(llm.get_path_to_vocab_file())
-# from pathlib import Path
-# import json
-
-# tokenizer_path = Path(llm.get_path_to_tokenizer_file())
-
-# print("Tokenizer path:", tokenizer_path)
-
-# config_path = tokenizer_path.parent / "tokenizer_config.json"
-
-# with config_path.open(encoding="utf-8") as file:
-#     config = json.load(file)
-
-# print("\nEOS token:", config.get("eos_token"))
-# print("Additional special tokens:", config.get("additional_special_tokens"))
 
 import json
+import string
+import time
+import sys
+import argparse
 from pathlib import Path
 from typing import Any
-
-from llm_sdk import Small_LLM_Model
-
-from .parsing import (
-    parse_function_definitions,
-    encode_function_name,
-)
+from time import perf_counter
+from .model import FunctionRegistry
 from .trie import build_function_trie
+from .vocabulary import VocabularyCache
+from .generate_name import generate_function_name, encode_function_name
+from .generate_param import generate_parameters
+from .error import (
+    Error,
+    JSONError,
+    OutputError,
+    GenerationError
+)
+from .parser import (
+    parse_function,
+    parse_prompts,
+)
 from .prompt import (
     build_selection_prompt,
     build_parameters_prompt,
 )
-from .generate_name import generate_function_name
-from .generate_param import generate_parameters
-from .vocabulary import VocabularyCache
 
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+def animation(target: str, flag: str)->str:
+    color_reset = "\033[0m"
+    color_prompt = "\033[1;91m"
+    color_key = "\033[1;94m"
+    color_value = "\033[1;92m"
 
-TESTS_PATH = ROOT_DIR / "data/input/function_calling_tests.json"
-FUNCTIONS_PATH = ROOT_DIR / "data/input/functions_definition.json"
+    chr_now = [" "] * len(target)
+    shift = (string.ascii_letters + string.punctuation + string.digits + string.whitespace)
+    for i, chr in enumerate(target):
+        for caracter in shift:
+            chr_now[i] = caracter
+            if flag=="prompt":
+                sys.stdout.write(f"{color_key}\t\rPrompt     : {color_reset}{color_prompt}" + "".join(chr_now)+color_reset)
+                time.sleep(0.0009)
+            elif flag=="func":
+                sys.stdout.write(f"{color_key}\t\rFunction   : {color_reset}{color_value}" + "".join(chr_now) + color_reset)
+                time.sleep(0.0009)
+            elif flag=="params":
+                sys.stdout.write(f"{color_key}\t\rParameters : {color_reset}{color_value}" + "".join(chr_now) + color_reset)
+                time.sleep(0.0009)
 
+            sys.stdout.flush()
 
-def load_test_cases() -> list[dict[str, str]]:
-    """Load prompts from the test JSON file."""
+            if caracter == chr:
+                break
 
-    with TESTS_PATH.open("r", encoding="utf-8") as file:
-        return json.load(file)
-
-
-def initialize_test_environment() -> tuple[
-    Any,
-    Any,
-    Any,
-    VocabularyCache,
-]:
-    """Initialize the model, registry, Trie and vocabulary cache."""
-
-    print("Initializing LLM...")
-    model = Small_LLM_Model()
-
-    print("Loading function definitions...")
-    registry = parse_function_definitions(FUNCTIONS_PATH)
-
-    function_names = registry.get_function_name()
-
-    print("Building function Trie...")
-    encoded_names = encode_function_name(model, function_names)
-    trie = build_function_trie(encoded_names)
-
-    print("Building vocabulary cache...")
-    vocabulary = VocabularyCache(model)
-
-    return model, registry, trie, vocabulary
+    print()
 
 
-def run_single_test(
+def parse_arg():
+    parse = argparse.ArgumentParser()
+    parse.add_argument(
+        "--functions_definition", default="data/input/functions_definition.json", help="!!!"
+    )
+    parse.add_argument(
+        "--input", default="data/input/function_calling_tests.json", help="???"
+    )
+    parse.add_argument(
+        "--output", default="data/output/function_calling_results.json", help="```"
+    )
+    args = parse.parse_args()
+
+    return {
+        "functions_definition": args.functions_definition,
+        "input": args.input,
+        "output": args.output,
+    }
+
+
+def format_duration(seconds: float) -> str:
+    """Format an elapsed duration as minutes and seconds."""
+
+    minutes, remaining_seconds = divmod(seconds, 60)
+    return f"{int(minutes):02d}:{remaining_seconds:05.2f}"
+
+def build_res_json(
+    prompt: str,
+    name: str,
+    params: dict[str, Any],
+) -> dict[str, Any]:
+    """Append a result to a JSON list and write it to disk."""
+
+    result = {
+        "prompt": prompt,
+        "name": name,
+        "parameters": params,
+    }
+
+    return result
+
+
+def generation(
     model: Any,
-    registry: Any,
+    registry: FunctionRegistry,
     trie: Any,
     vocabulary: VocabularyCache,
     user_query: str,
-) -> None:
+):
     """Execute function selection and parameter generation."""
+    animation(user_query, "prompt")
 
-    print("\n" + "=" * 60)
-    print(f"Prompt: {user_query}")
-
-    # Phase 1: Function selection
     selection_prompt = build_selection_prompt(
         registry.get_functions_selection(),
         user_query,
@@ -320,13 +134,9 @@ def run_single_test(
         trie,
         selection_ids,
     )
+    animation(function_name, flag="func")
 
-    print(f"\nSelected function: {function_name}")
-
-    # Phase 2: Parameter generation
-    parameters = registry.get_parameters_for_generation(
-        function_name,
-    )
+    parameters = registry.get_parameters_for_generation(function_name)
 
     parameters_prompt = build_parameters_prompt(
         parameters,
@@ -335,53 +145,87 @@ def run_single_test(
 
     parameter_ids = model.encode(parameters_prompt)[0].tolist()
 
-    generated_json = generate_parameters(
+    generated_params = generate_parameters(
         model,
         parameter_ids,
         parameters,
         vocabulary,
     )
+    animation(generated_params, flag="params")
+    try:
+        generated_parameters = json.loads(generated_params)
+    except json.JSONDecodeError as e:
+        raise JSONError(
+            f"Generated parameters are not valid JSON at line {e.lineno}, column {e.colno}: {e.msg}"
+        )
 
-    generated_parameters = json.loads(generated_json)
-
-    print("\nGenerated parameters:")
-    print(json.dumps(
-        generated_parameters,
-        indent=4,
-        ensure_ascii=False,
-    ))
-
-    print("=" * 60)
+    print()
+    return build_res_json(user_query, function_name, generated_parameters)
 
 
 def main() -> None:
     """Run all LLM function-calling tests."""
 
-    model, registry, trie, vocabulary = (
-        initialize_test_environment()
-    )
+    error_clr = "\033[1;31m"
+    test_clr = "\033[0;34m"
+    reset_clr = "\033[0m"
+    try:
+        from llm_sdk import Small_LLM_Model
+        model = Small_LLM_Model()
+        vocabulary = VocabularyCache(model)
+    except KeyboardInterrupt:
+        raise KeyboardInterrupt(f"{error_clr}\nProgram interrupted\n{reset_clr}")
+    except Exception as e:
+        raise GenerationError(f"Could not initialize the language model: {e}")
 
-    test_cases = load_test_cases()
 
-    print(f"\nRunning {len(test_cases)} LLM tests...")
+    args = parse_arg()
+    func_def_path = args.get("functions_definition", None)
+    input_path = args.get("input", None)
+    output_path = args.get("output", None)
 
-    for index, test_case in enumerate(test_cases, start=1):
-        prompt = test_case["prompt"]
+    path_func = Path(func_def_path)
+    input_p = Path(input_path)
+    output_p = Path(output_path)
 
-        print(f"\nTest {index}/{len(test_cases)}")
+    register_func = parse_function(path_func)
+    register_prompt = parse_prompts(input_p)
 
+    function_names = register_func.get_function_name()
+    prompt = register_prompt.get_prompts()
+    encoded_names = encode_function_name(model, function_names)
+    trie = build_function_trie(encoded_names)
+
+    result = []
+    start_count = perf_counter()
+    for index, prompts in enumerate(prompt, start=1):
+        print(f"\n{test_clr}Test {index}/{len(prompt)}:{reset_clr}")
         try:
-            run_single_test(
-                model,
-                registry,
-                trie,
-                vocabulary,
-                prompt,
-            )
-        except Exception as error:
-            print(f"\n[FAIL] {type(error).__name__}: {error}")
+            result.append(generation(model, register_func, trie, vocabulary, prompts))
+        except Error:
+            raise
+        except Exception as e:
+            raise GenerationError(f"Test {index} failed: {e}")
 
+    try:
+        output_p.parent.mkdir(parents=True, exist_ok=True)
+        with output_p.open("w", encoding="utf-8") as file:
+            json.dump(result, file, indent=4, ensure_ascii=False)
+    except (OSError, TypeError, ValueError) as e:
+        raise OutputError(f"Could not write output file {output_p}: {e}")
+
+    now_count = perf_counter()
+    total_elapsed = now_count - start_count
+    print(f"Total generation time: {format_duration(total_elapsed)}")
 
 if __name__ == "__main__":
-    main()
-
+    try:
+        main()
+    except KeyboardInterrupt:
+        error_clr = "\033[1;31m"
+        reset_clr = "\033[0m"
+        print(f"{error_clr}\nProgram interrupted\n{reset_clr}")
+    except Error as error:
+        error.show()
+    except Exception as e:
+        Error(f"Unexpected {e.__class__.__name__}: {e}").show()

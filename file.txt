@@ -1,0 +1,18 @@
+DIR = $(HOME)/goinfre/call
+
+export UV_CACHE_DIR=$(DIR)/.uv_cache
+export UV_PROJECT_ENVIRONMENT=$(DIR)/.venv
+export HF_HOME=$(DIR)/.llm[8 h 53]DIR = $(DIR)
+
+
+# UV = uv
+# RUN = run
+
+# install:
+# 	$(UV) $(RUN)
+
+
+## fish
+set -x UV_CACHE_DIR /home/hery-rak/goinfre/call/.uv_cache
+set -x UV_PROJECT_ENVIRONMENT /home/hery-rak/goinfre/call/.uv_venv
+set -x HF_HOME /home/hery-rak/goinfre/call/.llm

@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/23 22:33:04 by hery-rak            #+#    #+#            #
-#   Updated: 2026/11/24 21:52:56 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/01 20:30:44 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -75,7 +75,6 @@ class JSONParameterFSM:
             self.value_complete,
         )
 
-
     def restore(
         self,
         snapshot: tuple[int, str, str, str, bool],
@@ -89,6 +88,7 @@ class JSONParameterFSM:
             self.value_buffer,
             self.value_complete,
         ) = snapshot
+
     def is_complete_value(self) -> bool:
         """Check whether the current value is complete."""
 
@@ -307,7 +307,6 @@ class JSONParameterFSM:
         finally:
             self.restore(snapshot)
 
-
     def get_allowed_initial_chars(
         self,
         available_chars: set[str],
@@ -349,9 +348,7 @@ class JSONParameterFSM:
             allowed.add(":")
             return allowed & available_chars
 
-        
         if self.state == JSONState.VALUE:
-            value_type = self.parameters[self.index]["type"]
 
             if not self.value_buffer:
                 allowed.update(
@@ -359,6 +356,48 @@ class JSONParameterFSM:
                     for char in available_chars
                     if char.isspace()
                 )
+
+            else:
+                value_type = self.parameters[self.index]["type"]
+
+                if self.is_complete_value():
+                    allowed.update(
+                        char
+                        for char in available_chars
+                        if char.isspace()
+                    )
+
+                    last_parameter = (
+                        self.index == len(self.parameters) - 1
+                    )
+
+                    separator = "}" if last_parameter else ","
+                    allowed.add(separator)
+
+                for char in available_chars:
+
+                    if char in ",}":
+                        continue
+
+                    if char.isspace():
+                        if value_type == "string":
+                            if self._is_valid_value_candidate(
+                                self.value_buffer + char
+                            ):
+                                allowed.add(char)
+
+                        elif self.is_complete_value():
+                            allowed.add(char)
+
+                        continue
+
+                    if self._is_valid_value_candidate(
+                        self.value_buffer + char
+                    ):
+                        allowed.add(char)
+
+            if not self.value_buffer:
+                value_type = self.parameters[self.index]["type"]
 
                 initial_chars = {
                     "number": set("-0123456789"),
@@ -370,40 +409,7 @@ class JSONParameterFSM:
 
                 allowed.update(initial_chars.get(value_type, set()))
 
-                return allowed & available_chars
-
-            # Calculate completeness only once.
-            value_complete = self.is_complete_value()
-
-            if value_complete:
-                allowed.update(
-                    char
-                    for char in available_chars
-                    if char.isspace()
-                )
-
-                last_parameter = (
-                    self.index == len(self.parameters) - 1
-                )
-
-                allowed.add("}" if last_parameter else ",")
-
-            for char in available_chars:
-                if char in ",}":
-                    continue
-
-                if char.isspace() and value_type != "string":
-                    if value_complete:
-                        allowed.add(char)
-                    continue
-
-                candidate = self.value_buffer + char
-
-                if self._is_valid_value_candidate(candidate):
-                    allowed.add(char)
-
             return allowed & available_chars
-
 
         if self.state == JSONState.SEPARATOR:
             allowed.update(
@@ -421,4 +427,3 @@ class JSONParameterFSM:
             return {"$"} & available_chars
 
         return set()
-

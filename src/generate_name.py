@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/18 00:04:03 by hery-rak            #+#    #+#            #
-#   Updated: 2026/11/18 00:42:31 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/01 20:38:51 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -16,6 +16,8 @@ from typing import Any
 
 from .trie import Trie
 from .mask import mask_logits
+from .error import GenerationError
+
 
 def generate_function_name(
     model: Any,
@@ -42,3 +44,12 @@ def generate_function_name(
             break
 
     return model.decode(prefix[:-1])
+
+def encode_function_name(
+    model: Any,
+    function_names: list[str],
+) -> list[list[int]]:
+    try:
+        return [model.encode(func + '$')[0].tolist() for func in function_names]
+    except Exception as e:
+        raise GenerationError(f"Could not encode function names: {e}")

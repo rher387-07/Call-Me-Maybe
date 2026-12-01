@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/23 22:33:38 by hery-rak            #+#    #+#            #
-#   Updated: 2026/11/24 21:28:22 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/11/23 22:33:43 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -22,9 +22,6 @@ class VocabularyCache:
     def __init__(self, model: Any) -> None:
         self.token_cache = self._build_token_cache(model)
         self.token_index = self._build_token_index()
-
-        # Compute available initial characters only once.
-        self.initial_chars = set(self.token_index)
 
     @staticmethod
     def _get_vocab_size(model: Any) -> int:
@@ -58,3 +55,4 @@ class VocabularyCache:
             token_index[first_char].append(token_id)
 
         return token_index
+
