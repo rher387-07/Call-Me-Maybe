@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/10/04 10:02:14 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/01 20:59:15 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/02 20:44:40 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -28,6 +28,7 @@ from .generate_param import generate_parameters
 from .error import (
     Error,
     JSONError,
+    ValidationError,
     OutputError,
     GenerationError
 )
@@ -151,17 +152,30 @@ def generation(
         parameters,
         vocabulary,
     )
-    animation(generated_params, flag="params")
+    # print(generated_params)
     try:
-        generated_parameters = json.loads(generated_params)
+        gen_params = json.loads(generated_params)
+        # print(type(gen_params))
     except json.JSONDecodeError as e:
         raise JSONError(
             f"Generated parameters are not valid JSON at line {e.lineno}, column {e.colno}: {e.msg}"
         )
 
-    print()
-    return build_res_json(user_query, function_name, generated_parameters)
+    # try:
+    #     gen_params_type = registry.get_validate_type(
+    #         function_name,
+    #         gen_params,
+    #     )
+    # except ValueError as e:
+    #     raise ValidationError(
+    #         f"Generated parameters do not match function '{function_name}': {e}"
+    #     )
 
+    # animation(str(gen_params_type), flag="params")
+    # return build_res_json(user_query, function_name, gen_params_type)
+
+    animation(str(gen_params), flag="params")
+    return build_res_json(user_query, function_name, gen_params)
 
 def main() -> None:
     """Run all LLM function-calling tests."""

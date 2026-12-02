@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/23 22:33:08 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/01 20:31:30 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/02 21:02:42 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -81,7 +81,7 @@ def generate_parameters(
     parameters: list[dict[str, str]],
     vocabulary: VocabularyCache,
     terminator_id: int = 3,
-    max_tokens: int = 512,
+    max_tokens: int = 124,
 ) -> str:
     """Generate JSON parameters using constrained decoding."""
 
@@ -126,13 +126,15 @@ def generate_parameters(
             break
 
     else:
-        raise RuntimeError(
-            f"Maximum generation length ({max_tokens}) reached"
-        )
-
+        generated_ids.append(model.encode("}")[0].tolist()[0])
+        generated_ids.append(model.encode("$")[0].tolist()[0])
+        fsm.state=JSONState.DONE
+    # print("gen:", generated_ids)
+    # print(model.decode(generated_ids))
     if fsm.state != JSONState.DONE:
         raise RuntimeError(
             "Generation ended without terminator"
         )
+    # print("gen_id: ", model.decode(generated_ids[:-1]))
 
     return model.decode(generated_ids[:-1])

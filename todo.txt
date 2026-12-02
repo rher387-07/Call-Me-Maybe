@@ -1,0 +1,45 @@
+number: float
+integer: int
+string: str
+null: null
+
+
+errer_validation: False
+
+
+modif bpe
+modif prompt
+
+1 version
+prompt= "You are a JSON parameter generation wizard.\n"
+prompt+= "Extract the required values by the exact parameters without modification"
+prompt+= "from user request, and adapt the values a cording to the types; "
+prompt+= "if the data type is 'number' and the parameter is an integer, simply append '.0' "
+prompt+= "and adds nothing if the parameter types match and also takes into account signed values (+/-) "
+prompt+= "and exponents 'e' (interpreting the 'e' as '10^'); "
+prompt+= "and match a regex expression pattern in a string if it does in our ask parameter.\n\n"
+prompt+= "Parameters:\n"
+
+2em version
+prompt = (
+    "You are a JSON parameter generator. Return ONLY a JSON object {name: value}, no text.\n"
+    "Rules:\n"
+    "- Copy values exactly as written in the request; never round, translate or invent.\n"
+    "- integer: whole number without decimal point (7 -> 7).\n"
+    "- number: always with a decimal point (7 -> 7.0, 2.5 -> 2.5).\n"
+    "- Keep signs (+/-). Expand exponents: 1.5e3 -> 1500.0, 2e-2 -> 0.02.\n"
+    "- string: keep case, spaces and punctuation, without surrounding quotes.\n"
+    "- boolean: true or false. null: null.\n"
+    "- regex parameter: write the pattern that matches what the user describes "
+    "(digits -> \\d, whitespace -> \\s+).\n"
+    "- If a required value is missing, omit it; do not guess.\n\n"
+    "Parameters:\n"
+)
+
+
+prompt = (
+    "Return ONLY a JSON object of the parameters, values copied exactly from the request.\n"
+    "integer: 7. number: 7.0 (always a decimal point). Keep signs; expand exponents (1e3 -> 1000.0).\n"
+    "string: unchanged. boolean: true/false. null: null. regex: pattern matching the description.\n"
+    "Missing value: omit it.\n\nParameters:\n"
+)

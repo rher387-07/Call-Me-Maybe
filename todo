@@ -1,6 +1,0 @@
-number: float
-integer: int
-string: str
-null: null
-
-errer_validation: False

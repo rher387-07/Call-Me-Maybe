@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/10/04 10:04:28 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/01 19:14:12 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/02 21:12:45 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -41,7 +41,7 @@ class FunctionDefinition(StrictBaseModel):
     description: str = Field(min_length=1)
     parameters: dict[str, ParameterDefinition]
     returns: ReturnDefinition
-    
+
 
 from pydantic import field_validator
 
@@ -71,8 +71,8 @@ class FunctionRegistry(StrictBaseModel):
                 return function
 
         raise ValueError(f"Function '{name}' not found")
-    
-    
+
+
     def get_function_name(self) -> list[str]:
         return [
             func["name"] for func in self.get_functions_dict()
@@ -94,7 +94,7 @@ class FunctionRegistry(StrictBaseModel):
             }
             for function in self.functions
         ]
-            
+
     def get_parameters_for_generation(
         self,
         function_name: str,
@@ -109,6 +109,29 @@ class FunctionRegistry(StrictBaseModel):
             for name, parameter in function.parameters.items()
         ]
 
+    def get_validate_type(
+        self,
+        function_name: str,
+        generated_parameters: dict[str, Any],
+    ):
+        function = self.get_function(function_name)
+
+        if not isinstance(generated_parameters, dict):
+            raise ValueError("Generated parameters must be a JSON object")
+
+        for name, parameter in function.parameters.items():
+            value = generated_parameters[name]
+            type = parameter.type
+
+            if type == JSONType.STRING:
+                value=str(value)
+            elif type == JSONType.INTEGER:
+                value=int(value)
+            elif type == JSONType.NUMBER:
+                value=float(value)
+            generated_parameters[name]=value
+
+        return generated_parameters
 
 class Prompt(StrictBaseModel):
     prompt: str = Field(min_length=1)

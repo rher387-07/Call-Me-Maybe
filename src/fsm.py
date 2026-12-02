@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/23 22:33:04 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/01 20:30:44 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/02 13:35:38 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -95,7 +95,13 @@ class JSONParameterFSM:
         value_type = self.parameters[self.index]["type"]
 
         if value_type == "number":
-            return is_complete_json_number(self.value_buffer)
+            return (
+                is_complete_json_number(self.value_buffer)
+                and (
+                    "." in self.value_buffer
+                    or "e" in self.value_buffer.lower()
+                )
+            )
 
         if value_type == "integer":
             return (
