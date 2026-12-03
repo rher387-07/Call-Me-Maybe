@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/10/04 10:02:14 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/02 20:44:40 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/03 21:07:27 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -42,34 +42,80 @@ from .prompt import (
 )
 
 
-def animation(target: str, flag: str)->str:
-    color_reset = "\033[0m"
-    color_prompt = "\033[1;91m"
-    color_key = "\033[1;94m"
-    color_value = "\033[1;92m"
+# def animation(target: str, flag: str)->str:
+#     color_reset = "\033[0m"
+#     color_prompt = "\033[1;91m"
+#     color_key = "\033[1;94m"
+#     color_value = "\033[1;92m"
 
-    chr_now = [" "] * len(target)
-    shift = (string.ascii_letters + string.punctuation + string.digits + string.whitespace)
-    for i, chr in enumerate(target):
-        for caracter in shift:
-            chr_now[i] = caracter
-            if flag=="prompt":
-                sys.stdout.write(f"{color_key}\t\rPrompt     : {color_reset}{color_prompt}" + "".join(chr_now)+color_reset)
-                time.sleep(0.0009)
-            elif flag=="func":
-                sys.stdout.write(f"{color_key}\t\rFunction   : {color_reset}{color_value}" + "".join(chr_now) + color_reset)
-                time.sleep(0.0009)
-            elif flag=="params":
-                sys.stdout.write(f"{color_key}\t\rParameters : {color_reset}{color_value}" + "".join(chr_now) + color_reset)
-                time.sleep(0.0009)
+#     chr_now = [" "] * len(target) #a-zA-Z0-9
+#     shift = (string.ascii_letters + string.punctuation + string.digits + string.whitespace)
+#     for i, chr in enumerate(target):
+#         for caracter in shift:
+#             chr_now[i] = caracter
+#             if flag=="prompt":
+#                 sys.stdout.write(f"{color_key}\rPrompt     : {color_reset}{color_prompt}" + "".join(chr_now)+color_reset)
+#                 sys.stdout.flush()
 
+#                 time.sleep(0.0009)
+#             elif flag=="func":
+#                 sys.stdout.write(f"{color_key}\rFunction   : {color_reset}{color_value}" + "".join(chr_now) + color_reset)
+#                 sys.stdout.flush()
+
+#                 time.sleep(0.0009)
+#             elif flag=="params":
+#                 sys.stdout.write(f"{color_key}\rParameters : {color_reset}{color_value}" + "".join(chr_now) + color_reset)
+#                 sys.stdout.flush()
+#                 time.sleep(0.0009)
+
+
+#             if caracter == chr:
+#                 break
+
+#     print()
+import sys
+import time
+import string
+import shutil
+
+RESET  = "\033[0m"
+KEY    = "\033[1;94m"
+PROMPT = "\033[1;91m"
+VALUE  = "\033[1;92m"
+
+LABELS = {
+    "prompt": ("Prompt     : ", PROMPT),
+    "func":   ("Function   : ", VALUE),
+    "params": ("Parameters : ", VALUE),
+}
+
+ALPHABET = string.ascii_letters + string.punctuation + string.digits + " "
+
+
+def animation(target: str, flag: str) -> None:
+
+    label, color = LABELS[flag]
+
+    max_width = shutil.get_terminal_size().columns - len(label) - 1
+
+    # if len(target) > max_width:
+    #     target = "None"
+    current = [" "] * len(target)
+    for i, wanted in enumerate(target):
+        for c in ALPHABET:
+            current[i] = c
+            text = "".join(current)[:max_width]
+
+            sys.stdout.write(f"\r\033[K{KEY}{label}{RESET}{color}{text}{RESET}")
             sys.stdout.flush()
+            time.sleep(0.0009)
 
-            if caracter == chr:
+            if c == wanted:
                 break
+        else:
+            current[i] = wanted
 
     print()
-
 
 def parse_arg():
     parse = argparse.ArgumentParser()
@@ -146,35 +192,15 @@ def generation(
 
     parameter_ids = model.encode(parameters_prompt)[0].tolist()
 
-    generated_params = generate_parameters(
-        model,
-        parameter_ids,
-        parameters,
-        vocabulary,
+    gen_params = generate_parameters(
+        model, parameter_ids, parameters, vocabulary,
     )
-    # print(generated_params)
-    try:
-        gen_params = json.loads(generated_params)
-        # print(type(gen_params))
-    except json.JSONDecodeError as e:
-        raise JSONError(
-            f"Generated parameters are not valid JSON at line {e.lineno}, column {e.colno}: {e.msg}"
-        )
-
-    # try:
-    #     gen_params_type = registry.get_validate_type(
-    #         function_name,
-    #         gen_params,
-    #     )
-    # except ValueError as e:
-    #     raise ValidationError(
-    #         f"Generated parameters do not match function '{function_name}': {e}"
-    #     )
 
     # animation(str(gen_params_type), flag="params")
     # return build_res_json(user_query, function_name, gen_params_type)
-
-    animation(str(gen_params), flag="params")
+    # print(str(gen_params))
+    str_params = str(gen_params)
+    animation(str_params, flag="params")
     return build_res_json(user_query, function_name, gen_params)
 
 def main() -> None:

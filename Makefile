@@ -6,7 +6,7 @@
 #    By: hery-rak <hery-rak@student.42antananari    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/10/04 11:51:02 by hery-rak          #+#    #+#              #
-#    Updated: 2026/12/02 21:01:27 by hery-rak         ###   ########.fr        #
+#    Updated: 2026/12/03 21:02:28 by hery-rak         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -24,7 +24,8 @@ run:
 	$(PYTHON) -m src --functions_definition data/input/functions_definition.json --input data/input/function_calling_tests.json --output data/output/function_calling_results.json
 # 	$(PYTHON) -m src --input data/input/other_func_prompt.json --output data/output/other_function_calling_results.json --functions_definition data/input/other_def_func.json
 # 	$(PYTHON) -m src --input data/input/p.json --output data/output/function_calling_results.json --functions_definition data/input/d.json
-# 	$(PYTHON) -m src --help
+# 	$(PYTHON) -m src.vocab_bpe
+
 
 debug:
 	$(PYTHON) -m pdb -m src

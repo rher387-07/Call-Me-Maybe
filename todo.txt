@@ -31,7 +31,7 @@ prompt = (
     "- string: keep case, spaces and punctuation, without surrounding quotes.\n"
     "- boolean: true or false. null: null.\n"
     "- regex parameter: write the pattern that matches what the user describes "
-    "(digits -> \\d, whitespace -> \\s+).\n"
+    "(digits -> [0-9]+, ...).\n"
     "- If a required value is missing, omit it; do not guess.\n\n"
     "Parameters:\n"
 )

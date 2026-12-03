@@ -1,67 +1,9 @@
 [
     {
-        "prompt": "What is the cube root of 27?",
-        "name": "fn_get_cube_root",
-        "parameters": {
-            "a": 27.0
-        }
-    },
-    {
-        "prompt": "Convert 98.6 degrees Fahrenheit to Celsius",
-        "name": "fn_fahrenheit_to_celsius",
-        "parameters": {
-            "fahrenheit": 98.6
-        }
-    },
-    {
-        "prompt": "Convert 37 degrees Celsius to Fahrenheit",
-        "name": "fn_fahrenheit_to_celsius",
-        "parameters": {
-            "fahrenheit": 39.0
-        }
-    },
-    {
-        "prompt": "Convert 'Hello World' to uppercase",
+        "prompt": "Write a poem about the sea",
         "name": "fn_to_uppercase",
         "parameters": {
-            "s": "HELLOWORLD"
-        }
-    },
-    {
-        "prompt": "Convert 'Hello World' to lowercase",
-        "name": "fn_to_lowercase",
-        "parameters": {
-            "s": "hello world"
-        }
-    },
-    {
-        "prompt": "How many words are in 'the quick brown fox'?",
-        "name": "fn_count_words",
-        "parameters": {
-            "s": "the quick brown fox"
-        }
-    },
-    {
-        "prompt": "How many times does the letter 'o' appear in 'foo boo'?",
-        "name": "fn_count_words",
-        "parameters": {
-            "s": "foo boo"
-        }
-    },
-    {
-        "prompt": "What is 10 minus 4?",
-        "name": "fn_subtract",
-        "parameters": {
-            "a": 10.0,
-            "b": 4.0
-        }
-    },
-    {
-        "prompt": "What is 10 plus 4?",
-        "name": "fn_subtract",
-        "parameters": {
-            "a": 10.0,
-            "b": 4.0
+            "s": "The sea is a vast and endless ocean, full of life and beauty, and it is a place of wonder and imagination. It is a place where people come to relax and enjoy the beauty of the ocean. It is a place of adventure and exploration, and it is a place of mystery and wonder. It is a"
         }
     }
 ]
