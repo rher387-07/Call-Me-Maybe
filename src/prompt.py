@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/17 21:37:04 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/03 21:12:07 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/07 16:13:14 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -37,9 +37,9 @@ def build_parameters_prompt(
 ) -> str:
     prompt = (
         "You are a JSON parameter generation wizard.\n"
-        "Extract the required values by the exact parameters without modification"
+        "Extract the required values by the exact parameters without modification "
         "from user request,"
-        "and match a regex expression pattern in a string if it does in our ask parameter.\n\n"
+        "and match a regex expression pattern in a string if it does in our ask parameter (e.g: digit-> regex=[0-9]+; string 'hello': regex=hello).\n\n"
         "Parameters:\n"
     )
 

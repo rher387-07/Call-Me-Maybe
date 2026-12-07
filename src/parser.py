@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/10/04 10:08:08 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/01 20:38:21 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/07 18:20:55 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -18,7 +18,7 @@ from typing import Any
 
 from pydantic import ValidationError as PydanticError
 
-from .error import FileError, JSONError, ValidationError, GenerationError, validation_error
+from .error import FileError, JSONError, ValidationError, DuplicatKey, validation_error
 from .model import FunctionRegistry, PromptRegistry
 
 
@@ -53,6 +53,14 @@ def parse_function(
             f"Invalid function definitions in {path}:\n\t{validation_error(e)}"
         )
 
+def verif_duplicate(params):
+    result = {}
+    for key, value in params:
+        if key in result:
+            raise DuplicatKey(f"Duplicate key: {key!r}")
+        result[key]=value
+    return result
+
 
 def parse_prompts(file_path: Path) -> PromptRegistry:
     """Parse and validate prompts from a function calling test JSON file."""
@@ -60,7 +68,7 @@ def parse_prompts(file_path: Path) -> PromptRegistry:
     path = Path(file_path)
     try:
         with path.open("r", encoding="utf-8") as file:
-            raw_prompt = json.load(file)
+            raw_prompt = json.load(file, object_pairs_hook=verif_duplicate)
     except FileNotFoundError:
         raise FileError(f"Function calling tests file not found: {path}")
     except PermissionError:

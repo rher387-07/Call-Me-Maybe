@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/12/01 18:32:21 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/01 20:29:54 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/07 18:15:58 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -55,6 +55,9 @@ class ValidationError(Error):
 class GenerationError(Error):
     """Raised when function or parameter generation cannot continue."""
 
+
+class DuplicatKey(Error):
+    """"""
 
 class OutputError(Error):
     """Raised when generated output cannot be serialized or written."""

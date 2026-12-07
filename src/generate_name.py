@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/18 00:04:03 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/01 20:38:51 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/07 09:38:33 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -23,12 +23,12 @@ def generate_function_name(
     model: Any,
     trie: Trie,
     ids: list[int],
-    terminator_id: int = 3,
 ) -> str:
 
     prefix = []
     input_ids = ids.copy()
-
+    terminator_id = model.encode("$")[0].tolist()[0]
+    # print(terminator_id[0])
     while True:
         allowed_tokens = trie.get_next_tokens(prefix)
         if not allowed_tokens:

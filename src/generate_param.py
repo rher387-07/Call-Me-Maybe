@@ -7,7 +7,7 @@
 #   By: hery-rak <hery-rak@student.42antananarivo.   +#+  +:+       +#+       #
 #                                                  +#+#+#+#+#+   +#+          #
 #   Created: 2026/11/23 22:33:08 by hery-rak            #+#    #+#            #
-#   Updated: 2026/12/03 19:45:07 by hery-rak           ###   ########.fr      #
+#   Updated: 2026/12/07 20:47:41 by hery-rak           ###   ########.fr      #
 #                                                                             #
 # ########################################################################### #
 
@@ -73,7 +73,7 @@ class ValueMasks:
             for char in text
         )
 
-
+#startswith()
 @lru_cache(maxsize=1)
 def get_masks(vocabulary: VocabularyCache) -> ValueMasks:
     return ValueMasks(vocabulary.token_cache)
@@ -106,6 +106,7 @@ def _generate_text(
     masks = get_masks(vocabulary)
     stops = set(masks.stop_string if is_string else masks.stop_number)
     text = ""
+    # print("lru_cache:", get_masks.cache_info())
 
     for _ in range(max_tokens):
         if is_string:
