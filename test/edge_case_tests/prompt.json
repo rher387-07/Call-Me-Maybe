@@ -1,0 +1,22 @@
+[
+  {"prompt": "Add 0 and 0."},
+  {"prompt": "Add -999999999 and 999999999."},
+  {"prompt": "Add 1e100 and 1e100."},
+  {"prompt": "Add 0.0000001 and 0.0000002."},
+  {"prompt": "Greet a person named O'Connor."},
+  {"prompt": "Greet someone named Jean-Pierre."},
+  {"prompt": "Greet a person whose name contains 1000 characters."},
+  {"prompt": "Reverse an empty string."},
+  {"prompt": "Reverse a string containing only spaces."},
+  {"prompt": "Reverse '😀🚀🔥'."},
+  {"prompt": "Reverse 'éàüñ'."},
+  {"prompt": "Calculate the square root of 0."},
+  {"prompt": "Calculate the square root of 0.00000001."},
+  {"prompt": "Calculate the square root of -1."},
+  {"prompt": "Calculate the square root of 1e100."},
+  {"prompt": "Replace all digits in '1234567890' with X."},
+  {"prompt": "Replace all occurrences of 'a' in 'aaaaaa' with 'b'."},
+  {"prompt": "Replace all spaces in '   ' with underscores."},
+  {"prompt": "Replace all characters in 'Hello' with an empty string."},
+  {"prompt": "Replace all occurrences of 'cat' in 'catcatcat' with 'dog'."}
+]

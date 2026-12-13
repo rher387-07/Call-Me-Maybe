@@ -1,0 +1,12 @@
+[
+  {"prompt": "Add 10 and 20, then reverse the result as a string."},
+  {"prompt": "Greet John and reverse the resulting greeting."},
+  {"prompt": "Calculate the square root of 144, then add 10 to the result."},
+  {"prompt": "Reverse 'hello world', then replace all vowels with '*'."},
+  {"prompt": "Greet Alice, then greet Bob."},
+  {"prompt": "Add 5 and 10, calculate the square root of the result, then greet John."},
+  {"prompt": "Calculate the square root of 256, convert the result to a string, and reverse it."},
+  {"prompt": "Reverse 'banana', then replace every 'a' with 'o'."},
+  {"prompt": "Add 100 and 200, then calculate the square root of the sum."},
+  {"prompt": "Greet Peter, reverse the greeting, and replace every lowercase 'e' with '3'."}
+]

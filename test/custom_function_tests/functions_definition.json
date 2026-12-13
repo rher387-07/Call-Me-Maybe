@@ -1,0 +1,38 @@
+[
+  {
+    "name": "fn_book_room",
+    "description": "Book a hotel room. The promo parameter must be null, meaning no promo code is applied.",
+    "parameters": {
+      "guest": { "type": "string" },
+      "nights": { "type": "integer" },
+      "rate": { "type": "number" },
+      "breakfast": { "type": "boolean" },
+      "promo": { "type": "null" }
+    },
+    "returns": { "type": "integer" }
+  },
+  {
+    "name": "fn_schedule_task",
+    "description": "Schedule a task. The due parameter must be null, meaning the task has no due date.",
+    "parameters": {
+      "title": { "type": "string" },
+      "priority": { "type": "integer" },
+      "hours": { "type": "number" },
+      "urgent": { "type": "boolean" },
+      "due": { "type": "null" }
+    },
+    "returns": { "type": "integer" }
+  },
+  {
+    "name": "fn_add_book",
+    "description": "Add a book to the library. The isbn parameter must be null, meaning the ISBN is unknown.",
+    "parameters": {
+      "title": { "type": "string" },
+      "pages": { "type": "integer" },
+      "price": { "type": "number" },
+      "in_stock": { "type": "boolean" },
+      "isbn": { "type": "null" }
+    },
+    "returns": { "type": "integer" }
+  }
+]

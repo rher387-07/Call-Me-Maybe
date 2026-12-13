@@ -1,0 +1,17 @@
+[
+  {"prompt": "Book a room for 'Marie Curie' for 3 nights at 120.5 per night, with breakfast and no promo code."},
+  {"prompt": "Schedule the task 'Write report' with priority 2, estimated 3.5 hours, urgent, and no due date."},
+  {"prompt": "Add the book 'Dune' with 612 pages, price 9.99, in stock, ISBN unknown."},
+  {"prompt": "Book a room for 'Leo' for 14.0 nights at 80 per night, without breakfast and no promo code."},
+  {"prompt": "Add a task called 'Fix bug 42' with priority -1 and 0.25 hours, not urgent, no due date."},
+  {"prompt": "Add the book 'Short Stories' with 1000 pages, price 0, out of stock and ISBN unknown."},
+  {"prompt": "Book a room for 'Ana' for 2 nights at 1.2e2 per night, with breakfast and no promo code."},
+  {"prompt": "Schedule 'Review' at priority 5 for 1e1 hours, urgent, no due date."},
+  {"prompt": "Add the book 'Poems' with 88 pages, price 2.5e-1, in stock and ISBN unknown."},
+  {"prompt": "Book a room for \"D'Artagnan Müller\" for 5 nights at 99.99 per night, with breakfast and no promo code."},
+  {"prompt": "Schedule the task 'Call \"Bob\" & Co' with priority 3, 2 hours, not urgent and no due date."},
+  {"prompt": "Add the book '007: Casino Royale' with 250 pages, price 12, in stock, ISBN unknown."},
+  {"prompt": "Book a room for 'Sam' for 4 nights at 75 per night, with breakfast and promo code WELCOME."},
+  {"prompt": "Schedule the task 'Plan trip' with priority 1, urgent and no due date."},
+  {"prompt": "Add the book 'Emma' with 474 pages, price 7.5, in stock, ISBN 978-3-16-148410-0."}
+]

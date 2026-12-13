@@ -1,0 +1,14 @@
+[
+  {"prompt": "What is the capital of Madagascar?"},
+  {"prompt": "Explain how a computer works."},
+  {"prompt": "Write a Python sorting algorithm."},
+  {"prompt": "What is the weather today?"},
+  {"prompt": "Tell me a joke."},
+  {"prompt": "Who created Linux?"},
+  {"prompt": "Explain the difference between TCP and UDP."},
+  {"prompt": "Write a story about a dragon."},
+  {"prompt": "What is 10 multiplied by 5?"},
+  {"prompt": "Convert 100 dollars to euros."},
+  {"prompt": "Create a new database."},
+  {"prompt": "Explain what regular expressions are."}
+]

@@ -1,0 +1,14 @@
+[
+  {"prompt": "Add these numbers: 10, 20 and 30."},
+  {"prompt": "Reverse this."},
+  {"prompt": "Say something nice."},
+  {"prompt": "Find the root of 81."},
+  {"prompt": "Change the letters in this sentence."},
+  {"prompt": "Greet my friend."},
+  {"prompt": "Make this text cleaner: hello world."},
+  {"prompt": "Replace the bad parts with something better."},
+  {"prompt": "Can you calculate the root?"},
+  {"prompt": "Make this string different."},
+  {"prompt": "Add the numbers in this sentence: I have 10 apples and 20 oranges."},
+  {"prompt": "Reverse the meaning of this sentence."}
+]

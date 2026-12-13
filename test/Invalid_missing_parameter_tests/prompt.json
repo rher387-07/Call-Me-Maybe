@@ -1,0 +1,14 @@
+[
+  {"prompt": "Add two numbers."},
+  {"prompt": "Add 'hello' and 10."},
+  {"prompt": "Calculate the square root."},
+  {"prompt": "Calculate the square root of 'banana'."},
+  {"prompt": "Reverse something."},
+  {"prompt": "Greet someone."},
+  {"prompt": "Replace something with something else."},
+  {"prompt": "Replace all vowels in 'hello'."},
+  {"prompt": "Add null and 10."},
+  {"prompt": "Calculate the square root of infinity."},
+  {"prompt": "Reverse the number 12345."},
+  {"prompt": "Replace 'cat' with 'dog' without providing a source string."}
+]

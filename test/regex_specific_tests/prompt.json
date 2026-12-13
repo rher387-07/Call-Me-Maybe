@@ -1,0 +1,12 @@
+[
+  {"prompt": "Replace every digit using the regex '\\d' in 'a1b2c3' with X."},
+  {"prompt": "Replace every word boundary in 'hello world' with a pipe character."},
+  {"prompt": "Replace all sequences of multiple spaces with a single space in 'hello     world'."},
+  {"prompt": "Replace all uppercase letters using '[A-Z]' in 'Hello WORLD' with lowercase x."},
+  {"prompt": "Remove all non-alphanumeric characters from 'Hello@123!'."},
+  {"prompt": "Replace every occurrence of 'ab' or 'cd' in 'abcdef' with X."},
+  {"prompt": "Replace all characters matching '.' in 'hello' with X."},
+  {"prompt": "Replace all vowels, both uppercase and lowercase, in 'Hello WORLD' with *."},
+  {"prompt": "Replace all occurrences of the word 'cat' without matching 'catalog' in 'cat catalog cat' with 'dog'."},
+  {"prompt": "Replace every digit at the beginning of a string in '123abc456' with X."}
+]

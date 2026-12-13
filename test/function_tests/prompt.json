@@ -1,0 +1,18 @@
+[
+  {"prompt": "What is the sum of 2 and 3?"},
+  {"prompt": "Add -15 and 25."},
+  {"prompt": "Calculate 1250 plus 875."},
+  {"prompt": "What is 3.14 + 2.86?"},
+  {"prompt": "Greet Shrek."},
+  {"prompt": "Say hello to John Smith."},
+  {"prompt": "Greet Dr. Martin."},
+  {"prompt": "Reverse the string 'hello'."},
+  {"prompt": "Reverse 'OpenAI GPT'."},
+  {"prompt": "Reverse '12345'."},
+  {"prompt": "What is the square root of 16?"},
+  {"prompt": "Calculate the square root of 225."},
+  {"prompt": "Find the square root of 2."},
+  {"prompt": "Replace all digits in 'abc123def456' with X."},
+  {"prompt": "Replace all vowels in 'Hello World' with stars."},
+  {"prompt": "Replace 'cat' with 'dog' in 'The cat is sleeping'."}
+]
